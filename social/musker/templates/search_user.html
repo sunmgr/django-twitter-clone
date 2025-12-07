@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+            <h1>Search user</h1>
+
+
+            
+            
+            <form method=POST>
+                {% csrf_token %}
+                <input type="input" class="form-control" id="" placeholder="search meep" name='search'>
+                    <br/>
+                <button type="submit" class="btn btn-secondary">Search user!</button>
+            </form>
+            <br/>
+            {% if search %}
+            <h3>you search for:{{ search}}</h3>
+            
+            {% endif %}
+        
+{% if searched %}
+    {% for result in searched %}
+    <div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      {% if reulst.profile.profile_image %}
+      <img src="{{ result.profile.profile_image.url }}" width=200 heigh=200 class='img-fulid rounded-start' alt="{{profile.user.username}}">
+      {% else %}
+          <img src="{% static 'images/default_profile_pic.png' %}" class="img-fluid rounded-start" alt="...">
+  
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">Username:{{ result.profile.user.username }}</h5>
+        <p class="card-text">Link:<a href="{% url 'profile' result.profile.user.id %}">@{{ result.profile.user.username|lower }}</a></p>
+        <p class="card-text"><small class="text-body-secondary">Last Update:{{ result.profile.date_modified }}</small></p>
+      </div>
+      
+    </div>
+    
+  </div>
+</div>
+<br/><br/>
+        
+    {% endfor %}
+
+{% else %}
+{% if searched == None %}
+
+{% else %}
+    sorry,no usernames containing {{search}} exist ,please try again
+{% endif %}
+
+
+{% endif %}
+
+
+
+
+{% endblock %}

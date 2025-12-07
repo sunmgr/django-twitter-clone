@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class='col-md-6 offset-md-3'>
+    <h1>regiseter</h1>
+    <br/>
+    <form method='POST' action="">
+    {% csrf_token %}
+    {{ form.as_p }}
+      <br/>
+  <button type="submit" class="btn btn-primary">register</button>
+</form>
+
+
+
+</div>
+
+
+{% endblock %}
